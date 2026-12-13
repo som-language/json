@@ -1,8 +1,8 @@
-// `som run libs/json/bench -O3` times the json lib: reading, writing and looking things up in
+// `som run packages/json/bench -O3` times the json lib: reading, writing and looking things up in
 // documents of a few shapes. Each is run a few times and the fastest is told, with how fast
 // that reads the document's bytes.
 
-use json from ".."
+use json
 use som::c
 use som::io
 

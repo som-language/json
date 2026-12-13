@@ -5,7 +5,7 @@
 //! members were written in.
 //!
 //! ```
-//! use json from "../../libs/json"
+//! use json
 //! let doc = json::parse(&text)?
 //! let nodes = doc.get("nodes") else return
 //! for i in 0..nodes.len {
