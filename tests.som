@@ -1,4 +1,4 @@
-// `som test packages/json` runs these. JSON written out in a test uses `'` for `"`, which `quoted`
+// `som test` runs these. JSON written out in a test uses `'` for `"`, which `quoted`
 // turns back, and `{{` and `}}` for the braces text has to double.
 
 /// `text` with its `'` made `"`.
