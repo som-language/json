@@ -1,0 +1,38 @@
+version 0.1.0
+source json.som 211c209c1814a0c5
+source tests.som bc56c9af98f0a0a0
+enum Value { Null, Bool(bool), Number(f64), Text(string), Array(List<Value>), Object(List<Member>) }
+struct Member { key: string, value: Value }
+struct ParseError { message: string, offset: usize, line: usize, column: usize }
+impl Display for ParseError
+impl Value {
+    prop is_null: bool
+    prop kind: string
+    prop len: usize
+    fn get(&self, key: &string) -> &Value?
+    fn get(&self, key: string) -> &Value?
+    fn has(&self, key: &string) -> bool
+    fn has(&self, key: string) -> bool
+    fn at(&self, index: usize) -> &Value?
+    fn items(&self) -> &[Value]?
+    fn members(&self) -> &[Member]?
+    fn as_f64(&self) -> f64?
+    fn as_i64(&self) -> i64?
+    fn as_u32(&self) -> u32?
+    fn as_usize(&self) -> usize?
+    fn as_bool(&self) -> bool?
+    fn as_str(&self) -> &string?
+    fn get_f64(&self, key: string) -> f64?
+    fn get_i64(&self, key: string) -> i64?
+    fn get_u32(&self, key: string) -> u32?
+    fn get_usize(&self, key: string) -> usize?
+    fn get_bool(&self, key: string) -> bool?
+    fn get_str(&self, key: string) -> &string?
+    fn f64s(&self) -> List<f64>?
+    fn to_string(&self) -> string
+    fn to_pretty_string(&self) -> string
+}
+impl Eq for Value
+impl Display for Value
+fn parse(text: &string) -> Value!ParseError
+fn parse_bytes(bytes: &[u8]) -> Value!ParseError
