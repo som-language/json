@@ -60,7 +60,7 @@ impl ParseError {
 
 impl Display for ParseError {
     prop display_len: usize = .text().len
-    fn display(&self, to: *u8) = .text().display(to)
+    fn display(&self, to: *[u8]) = .text().display(to)
 }
 
 impl Value {
@@ -259,7 +259,7 @@ impl Eq for Value {
 /// The compact JSON.
 impl Display for Value {
     prop display_len: usize = .to_string().len
-    fn display(&self, to: *u8) = .to_string().display(to)
+    fn display(&self, to: *[u8]) = .to_string().display(to)
 }
 
 fn same_items(a: &List<Value>, b: &List<Value>) -> bool {
