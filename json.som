@@ -90,7 +90,7 @@ impl Value {
 
     /// The value of the member `key` of an object. `none` if it isn't an object or has no such
     /// member. If the document wrote the key more than once, the last one is it.
-    pub fn get(&self, key: &string) -> &Value? = match self {
+    pub fn get(&self, key: &string) -> &Self? = match self {
         Object(members) => {
             let i = last_member(members, key)?
             let member = members.get(i)?
@@ -100,7 +100,7 @@ impl Value {
     }
 
     /// `get`, for a key written out: `doc.get("meshes")`.
-    pub fn get(&self, key: string) -> &Value? = match self {
+    pub fn get(&self, key: string) -> &Self? = match self {
         Object(members) => {
             let i = last_member(members, &key)?
             let member = members.get(i)?
@@ -119,13 +119,13 @@ impl Value {
     pub fn has(&self, key: string) -> bool = .has(&key)
 
     /// The value at `index` of an array. `none` if it isn't an array or is shorter.
-    pub fn at(&self, index: usize) -> &Value? = match self {
+    pub fn at(&self, index: usize) -> &Self? = match self {
         Array(items) => items.get(index)
         _ => none
     }
 
     /// An array's values, in order. `none` if it isn't an array.
-    pub fn items(&self) -> &[Value]? = match self {
+    pub fn items(&self) -> &[Self]? = match self {
         Array(items) => items.as_slice()
         _ => none
     }
@@ -246,7 +246,7 @@ impl Value {
 
 /// Equal if the same kind, and the same inside: the members of an object in the same order.
 impl Eq for Value {
-    fn eq(self: &Value, other: &Value) -> bool = match self {
+    fn eq(self: &Self, other: &Self) -> bool = match self {
         Null => match other { Null => true, _ => false }
         Bool(a) => match other { Bool(b) => a == b, _ => false }
         Number(a) => match other { Number(b) => a == b, _ => false }
